@@ -1,5 +1,11 @@
 # NusaData — Statistik Indonesia dalam Angka
 
+[![make.fun · best-national-statistics-site-20261126-0539](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/sulan195/makefun-best-national-statistics-site-20261126-0539/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/sulan195/makefun-best-national-statistics-site-20261126-0539/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+
+Entri untuk bounty make.fun [“Make the best national statistics site”](https://make.fun/bounty/best-national-statistics-site-20261126-0539).
+
 Situs statistik nasional Indonesia: angka-angka resmi yang bisa diverifikasi,
 disajikan sebagai situs statis yang berjalan penuh tanpa jaringan — di desktop
 maupun di ponsel.
