@@ -191,21 +191,44 @@
         <div class="hero-copy">
           <p class="eyebrow">Ikhtisar Statistik Nasional · Republik Indonesia</p>
           <h1>Potret Data Pembangunan Nusantara</h1>
-          <p class="lead">Ringkasan terverifikasi indikator kependudukan, produk domestik bruto, harga konsumen, ketenagakerjaan, kemiskinan, dan pembangunan manusia di <strong>${fmt(meta.provincesCount, 0)} provinsi</strong> dan <strong>${fmt(meta.islandsCount, 0)} pulau</strong> (BIG 2024) dengan luas daratan <strong>${fmt(meta.landAreaKm2)} km²</strong> (BPS 2024).</p>
+          <p class="lead">Ringkasan terverifikasi indikator kependudukan, PDB, harga konsumen, ketenagakerjaan, kemiskinan, dan pembangunan manusia di <strong>${fmt(meta.provincesCount, 0)} provinsi</strong> dan <strong>${fmt(meta.islandsCount, 0)} pulau</strong> (BIG 2024), luas daratan <strong>${fmt(meta.landAreaKm2)} km²</strong> (BPS 2024).</p>
         </div>
         <div class="cards-grid">
           ${statCard({ label: 'Penduduk', year: '2025 · BPS', value: '284,44', unit: 'jt', foot: '2024: 281,60 jt · Proyeksi 2026: 287,20 jt', href: '#/demografi' })}
           ${statCard({ label: 'PDB Harga Berlaku', year: '2025 · BPS', value: 'Rp23.821,1', unit: 'T', foot: '2024: Rp22.139 T · tumbuh 5,11%', href: '#/ekonomi', accent: true })}
           ${statCard({ label: 'Inflasi YoY', year: 'Des 2024 · BPS', value: '1,57', unit: '%', foot: 'Turun dari 2,61% (Des 2023)', href: '#/ekonomi' })}
-          ${statCard({ label: 'Pengangguran (TPT)', year: 'Agu 2025 · BPS', value: '4,85', unit: '%', foot: 'Agu 2024: 4,91% · Agu 2026: 4,75%', href: '#/tenaga-kerja' })}
+          ${statCard({ label: 'Pengangguran (TPT)', year: 'Agu 2026 · BPS', value: '4,75', unit: '%', foot: 'Agu 2025: 4,85% · Agu 2024: 4,91%', href: '#/tenaga-kerja' })}
           ${statCard({ label: 'Kemiskinan', year: 'Mar 2026 · BPS', value: '8,07', unit: '%', foot: '22,93 jt jiwa · Sep 2024: 8,57%', href: '#/kemiskinan' })}
           ${statCard({ label: 'IPM Nasional', year: '2025 · BPS', value: '75,90', foot: 'Kategori Tinggi · 2024: 75,02', href: '#/ipm', accent: true })}
         </div>
       </section>
 
+      <div class="home-charts">
       <section class="charts-two">
         ${chartCard({ title: 'Tren Jumlah Penduduk (2020–2026)', sub: 'Juta jiwa · Sumber: BPS (2020–2026)', canvasId: 'chart-home-pop', label: 'Grafik tren penduduk Indonesia' })}
         ${chartCard({ title: 'Sebaran Penduduk Pulau Besar (2025)', sub: 'Porsi nasional (%) 2025 · Sumber: BPS, Statistik 80 Tahun Indonesia Merdeka', canvasId: 'chart-home-islands', label: 'Diagram donat sebaran pulau' })}
+      </section>
+      </div>
+
+      <section class="cerita" aria-label="Cerita dari Data">
+        <div class="cerita-head">
+          <p class="eyebrow">Cerita dari Data · BPS</p>
+          <h2>Apa Kata Angkanya</h2>
+        </div>
+        <div class="cerita-grid">
+          <article class="cerita-card">
+            <h3>Ekonomi Tumbuh Stabil</h3>
+            <p>PDB harga berlaku 2025 Rp23.821,1 triliun, tumbuh 5,11%; 2024 Rp22.139 triliun tumbuh 5,03%, setelah kontraksi 2020 -2,07%. Inflasi Desember 2024 1,57%, turun dari puncak 5,51% Desember 2022; PDB per kapita 2025 Rp83,7 juta (US$5.083,4). Sumber: BPS.</p>
+          </article>
+          <article class="cerita-card">
+            <h3>Kemiskinan Turun Terus</h3>
+            <p>Kemiskinan 9,03% (25,22 juta jiwa) Maret 2024 turun menjadi 8,07% (22,93 juta jiwa) Maret 2026, atau 0,96 poin dan 2,29 juta jiwa dalam 2 tahun. Garis kemiskinan Maret 2026 Rp669.235/kapita/bulan. Sumber: BPS.</p>
+          </article>
+          <article class="cerita-card">
+            <h3>Kesenjangan IPM Antarprovinsi</h3>
+            <p>IPM nasional 2025 75,90 (kategori Tinggi); DKI Jakarta 84,15 tertinggi, Papua Pegunungan 54,43 terendah, selisih 29,72 poin. Rata-rata provinsi 73,50, median 74,08; 32 dari 38 provinsi sudah kategori Tinggi/Sangat Tinggi. Sumber: BPS.</p>
+          </article>
+        </div>
       </section>
 
       <section class="search-section">
@@ -316,7 +339,7 @@
           </div>
           <div class="canvas-wrap"><canvas id="chart-demo-pop" aria-label="Grafik demografi Indonesia"></canvas></div>
         </div>
-        ${chartCard({ title: 'Jumlah Penduduk Menurut Pulau (2025)', sub: 'Juta jiwa pertengahan 2024 · Sumber: BPS', canvasId: 'chart-demo-islands', label: 'Grafik horizontal pulau' })}
+        ${chartCard({ title: 'Jumlah Penduduk Menurut Pulau (2025)', sub: 'Juta jiwa · Sumber: BPS (2025)', canvasId: 'chart-demo-islands', label: 'Grafik horizontal pulau' })}
       </section>
 
       ${insight('Catatan Analisis Demografi',
@@ -429,6 +452,16 @@
         ${chartCard({ title: 'Inflasi Tahunan YoY Desember (2020–2024)', sub: 'Persen (%) · Sumber: BPS (2020–2024)', canvasId: 'chart-eko-inf', label: 'Grafik inflasi tahunan' })}
       </section>
 
+      <section class="chart-card single-gap">
+        <div class="chart-head">
+          <div>
+            <h2>Ekspor vs Impor (2021–2024)</h2>
+            <p class="chart-sub">US$ miliar · Sumber: BPS</p>
+          </div>
+        </div>
+        <div class="canvas-wrap"><canvas id="chart-eko-trade" aria-label="Grafik ekspor dan impor Indonesia"></canvas></div>
+      </section>
+
       ${insight('Catatan Analisis Ekonomi',
         'Perekonomian Indonesia pulih kuat dari kontraksi pandemi -2,07% pada 2020 menuju ekspansi stabil di kisaran 5%, mencapai pertumbuhan 5,11% dengan nilai PDB harga berlaku Rp23.821,1 triliun pada 2025 (PDB per kapita Rp83,7 juta atau US$5.083,4). Tekanan harga konsumen berhasil diredam dari puncak inflasi 5,51% (Desember 2022) menjadi 1,57% pada Desember 2024. Dari sisi eksternal, ekspor 2024 sebesar US$264,70 miliar (nonmigas US$248,83 miliar) melampaui impor US$233,66 miliar sehingga menghasilkan surplus US$31,04 miliar, ditopang cadangan devisa US$155,72 miliar (BPS) dan arus FDI US$60,01 miliar (BKPM, 2024).')}
 
@@ -474,6 +507,15 @@
         NUSA.inflation.years.map(String),
         NUSA.inflation.values,
         { color: '#E8A33D', unit: '%', decimals: 2 }
+      );
+      Charts.groupedBar(
+        document.getElementById('chart-eko-trade'),
+        NUSA.trade.years.map(String),
+        [
+          { name: 'Ekspor', values: NUSA.trade.exports, color: '#0C4A4A' },
+          { name: 'Impor', values: NUSA.trade.imports, color: '#E8A33D' }
+        ],
+        { unit: '', decimals: 2 }
       );
     };
     ui.drawCharts();
@@ -618,7 +660,7 @@
       </div>
 
       <section class="charts-two">
-        ${chartCard({ title: 'Perkembangan IPM Nasional (2020–2025)', sub: 'Poin indeks (kategori Tinggi ≥ 70) · Tahun observasi 2020, 2023–2025 · Sumber: BPS', canvasId: 'chart-ipm-nat', label: 'Grafik tren IPM nasional' })}
+        ${chartCard({ title: 'IPM Nasional per Tahun Observasi', sub: 'Poin indeks (kategori Tinggi ≥ 70) · Tahun observasi 2020, 2023–2025 · Sumber: BPS', canvasId: 'chart-ipm-nat', label: 'Grafik tren IPM nasional' })}
         ${chartCard({ title: '4 Provinsi Tertinggi &amp; 4 Terendah (2024)', sub: 'Skor IPM provinsi · Sumber: BPS (2024)', canvasId: 'chart-ipm-ext', label: 'Grafik provinsi tertinggi dan terendah', tall: true })}
       </section>
 
@@ -647,11 +689,11 @@
       </section>`;
 
     ui.drawCharts = () => {
-      Charts.line(
+      Charts.bar(
         document.getElementById('chart-ipm-nat'),
         hdi.points.map((p) => String(p.year)),
         hdi.points.map((p) => p.value),
-        { color: '#0C4A4A', unit: '', decimals: 2, xValues: hdi.points.map((p) => p.year) }
+        { color: '#0C4A4A', unit: '', decimals: 2 }
       );
       Charts.hbar(
         document.getElementById('chart-ipm-ext'),

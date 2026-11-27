@@ -17,10 +17,11 @@ lewat screenshot + outline sumber; peringkat ditentukan oleh win rate.
 ## Isi situs
 
 - **Beranda** — kartu indikator utama (penduduk, PDB, inflasi, pengangguran,
-  kemiskinan, IPM) + grafik tren + sorotan provinsi.
+  kemiskinan, IPM) + grafik tren + sorotan provinsi + "Cerita dari Data"
+  (tiga narasi dari angka BPS: ekonomi, kemiskinan, kesenjangan IPM).
 - **Demografi** — penduduk 2020–2026, laju pertumbuhan, sebaran per pulau.
 - **Ekonomi** — PDB & pertumbuhan 2020–2025, PDB per kapita, inflasi,
-  ekspor–impor, cadangan devisa, FDI.
+  ekspor–impor (termasuk grafik baru Ekspor vs Impor 2021–2024), cadangan devisa, FDI.
 - **Ketenagakerjaan** — TPT Agustus 2022–2026, penduduk usia kerja,
   upah buruh rata-rata.
 - **Kemiskinan** — tingkat kemiskinan Maret 2024 – Maret 2026, garis kemiskinan.

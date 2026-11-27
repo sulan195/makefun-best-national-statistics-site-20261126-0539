@@ -182,6 +182,102 @@
     });
   }
 
+  /* ---------------- grouped vertical bars ---------------- */
+  // One group per label, one bar per series (legend at top-right).
+  // Mirrors bar(): same scale, gridlines and label helpers.
+  function groupedBar(canvas, labels, series, opts = {}) {
+    const view = context2d(canvas);
+    if (!view) return;
+    if (!Array.isArray(labels) || !labels.length || !Array.isArray(series) || !series.length) return paintEmpty(view);
+    const { ctx, width: W, height: H } = view;
+    const count = Math.min(labels.length, ...series.map((s) => (Array.isArray(s.values) ? s.values.length : 0)));
+    if (count < 1) return paintEmpty(view);
+    const all = [];
+    series.forEach((s) => (s.values || []).forEach((v) => { if (Number.isFinite(Number(v))) all.push(Number(v)); }));
+    if (!all.length) return paintEmpty(view);
+
+    const loRaw = Math.min(0, ...all);
+    const hiRaw = Math.max(0, ...all);
+    const scale = niceScale(loRaw < 0 ? loRaw * 1.3 : 0, hiRaw > 0 ? hiRaw * 1.18 : 1);
+    const [padL, padR, padT, padB] = [52, 14, 30, 30];
+    const plotW = Math.max(20, W - padL - padR);
+    const plotH = Math.max(20, H - padT - padB);
+    const yOf = (v) => padT + plotH * (1 - (v - scale.low) / (scale.high - scale.low));
+    const yZero = yOf(0);
+
+    gridlinesY(ctx, scale, yOf, padL, W - padR);
+
+    ctx.strokeStyle = AXISCOLOR;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + plotH);
+    ctx.moveTo(padL, yZero);
+    ctx.lineTo(W - padR, yZero);
+    ctx.stroke();
+
+    // Legend row (top-right, inside the top padding).
+    ctx.font = `600 11px ${STACK}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const swatch = 10;
+    const gapAfterSwatch = 5;
+    const gapBetween = 14;
+    const nameWidths = series.map((s) => ctx.measureText(s.name || '').width);
+    const legendW = nameWidths.reduce((sum, w, i) => sum + swatch + gapAfterSwatch + w + (i ? gapBetween : 0), 0);
+    let lx = Math.max(padL, W - padR - legendW);
+    const ly = 12;
+    series.forEach((s, si) => {
+      ctx.fillStyle = s.color || COLORS[si % COLORS.length];
+      ctx.fillRect(lx, ly - swatch / 2, swatch, swatch);
+      ctx.fillStyle = INK;
+      ctx.fillText(s.name || '', lx + swatch + gapAfterSwatch, ly);
+      lx += swatch + gapAfterSwatch + nameWidths[si] + gapBetween;
+    });
+
+    const n = series.length;
+    const slot = plotW / count;
+    const groupW = Math.min(slot * 0.72, n * 48);
+    const barW = Math.max(8, (groupW - 4 * (n - 1)) / n);
+    // On a narrow canvas the two bars of one group stand ~26px apart while
+    // an 11px value label is ~34px wide, so labels of the two series would
+    // overwrite each other. Lifting alone cannot fix it (a shorter second
+    // bar cancels the lift), so the second series' label goes INSIDE its own
+    // bar (dark text on the amber bar) whenever the bar is tall enough.
+    const centersClose = (barW + 4) < 40;
+
+    for (let i = 0; i < count; i++) {
+      const groupLeft = padL + slot * i + (slot - (barW * n + 4 * (n - 1))) / 2;
+      series.forEach((s, si) => {
+        const v = Number((s.values || [])[i]);
+        if (!Number.isFinite(v)) return;
+        const bx = groupLeft + si * (barW + 4);
+        const yVal = yOf(v);
+        const barH = Math.max(2, Math.abs(yVal - yZero));
+        ctx.fillStyle = v < 0 ? RED : (s.color || COLORS[si % COLORS.length]);
+        ctx.fillRect(bx, Math.min(yZero, yVal), barW, barH);
+
+        ctx.fillStyle = v < 0 ? RED : INK;
+        ctx.font = `600 11px ${STACK}`;
+        ctx.textAlign = 'center';
+        const inside = centersClose && si === 1 && v >= 0 && barH >= 24;
+        ctx.textBaseline = inside ? 'top' : (v < 0 ? 'top' : 'bottom');
+        const labelY = inside
+          ? yVal + 5
+          : v < 0
+            ? Math.min(padT + plotH - 2, yVal + 4)
+            : Math.max(14, yVal - 4);
+        haloed(ctx, formatValue(v, opts), bx + barW / 2, labelY);
+      });
+
+      ctx.fillStyle = GREY;
+      ctx.font = `11px ${STACK}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(String(labels[i]), padL + slot * (i + 0.5), H - 6);
+    }
+  }
+
   /* ---------------- line / area ---------------- */
   function line(canvas, labels, values, opts = {}) {
     const view = context2d(canvas);
@@ -261,6 +357,10 @@
     }
 
     const small = W < 420 && count > 5;
+    // Stagger alternate labels when points are close together, so adjacent
+    // value labels (e.g. "270,20 jt" / "272,70 jt" on the home population
+    // chart) can never overwrite each other.
+    const tight = count > 5 && plotW / (count - 1 || 1) < 95;
     data.forEach((v, i) => {
       const [x, y] = [xOf(i), yOf(v)];
       const pointColor = v < 0 ? RED : stroke;
@@ -275,12 +375,17 @@
 
       const align = i === 0 ? 'left' : (i === count - 1 ? 'right' : 'center');
       const labelX = i === 0 ? Math.max(padL + 2, x - 4) : (i === count - 1 ? Math.min(W - 4, x + 4) : x);
-      const lift = (small && i % 2 === 1) ? -21 : -12;
+      const lift = ((small || tight) && i % 2 === 1) ? -21 : -12;
       ctx.fillStyle = v < 0 ? RED : INK;
       ctx.font = `600 ${small ? '9.5px' : '11px'} ${STACK}`;
       ctx.textAlign = align;
       ctx.textBaseline = v < 0 ? 'top' : 'bottom';
-      const labelY = v < 0 ? y + 7 : Math.max(14, y + lift);
+      // Clamp the label inside the plot: its text box must stay at least 2px
+      // above the x-axis label row and below the top edge, so a low first or
+      // last point can never push its value label out of (or under) the canvas.
+      const labelY = v < 0
+        ? Math.min(padT + plotH - 15, y + 7)
+        : Math.max(padT + 14, Math.min(padT + plotH - 2, y + lift));
       const text = formatValue(v, opts);
       plateBehind(ctx, text, labelX, labelY, align, v < 0);
       ctx.fillText(text, labelX, labelY);
@@ -443,5 +548,5 @@
     }
   }
 
-  window.Charts = { bar, line, donut, hbar };
+  window.Charts = { bar, groupedBar, line, donut, hbar };
 })();

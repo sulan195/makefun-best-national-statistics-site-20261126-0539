@@ -123,7 +123,7 @@ window.NUSA = {
     { id: "growth-2025", title: "Pertumbuhan Ekonomi Nasional", value: "5,11", unit: "%", source: "BPS", year: "2025", route: "#/ekonomi" },
     { id: "inf-2024", title: "Inflasi Tahunan (YoY Desember)", value: "1,57", unit: "%", source: "BPS", year: "2024", route: "#/ekonomi" },
     { id: "surplus-2024", title: "Surplus Neraca Perdagangan", value: "31,04", unit: "US$ miliar", source: "BPS", year: "2024", route: "#/ekonomi" },
-    { id: "tpt-2024", title: "Tingkat Pengangguran Terbuka (TPT)", value: "4,91", unit: "%", source: "BPS", year: "Agu 2024", route: "#/tenaga-kerja" },
+    { id: "tpt-2026", title: "Tingkat Pengangguran Terbuka (TPT)", value: "4,75", unit: "%", source: "BPS", year: "Agu 2026", route: "#/tenaga-kerja" },
     { id: "upah-2026", title: "Rata-rata Upah Buruh Nasional", value: "3,42", unit: "Rp juta/bln", source: "BPS", year: "Agu 2026", route: "#/tenaga-kerja" },
     { id: "miskin-sep24", title: "Persentase Penduduk Miskin", value: "8,57", unit: "% (24,06 jt)", source: "BPS", year: "Sep 2024", route: "#/kemiskinan" },
     { id: "miskin-mar26", title: "Tingkat Kemiskinan Terkini", value: "8,07", unit: "% (22,93 jt)", source: "BPS", year: "Mar 2026", route: "#/kemiskinan" },

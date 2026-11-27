@@ -287,7 +287,7 @@ tbody tr:nth-child(even){ background:#FCF9F4; }
   .main-content{ padding-top:30px; }
   .header-top{ flex-direction:column; align-items:flex-start; }
   .header-meta{ font-size:.73rem; }
-  .cards-grid,.cards-grid.four,.charts-two,.tables-two,.compare-grid,.ind-grid{
+  .cards-grid,.cards-grid.four,.charts-two,.tables-two,.compare-grid,.ind-grid,.cerita-grid{
     grid-template-columns:1fr;
   }
   .hero-copy h1,.page-head h1{ font-size:1.42rem; }
@@ -298,3 +298,30 @@ tbody tr:nth-child(even){ background:#FCF9F4; }
   table{ font-size:.8rem; }
   th,td{ padding:6px; }
 }
+
+/* ---------- revisi V2: cover beranda muat 1280x800 + Cerita dari Data ---------- */
+/* .hero-band hanya dipakai beranda; override ini tidak menyentuh halaman lain. */
+.hero-band{ margin-bottom:14px; }
+.hero-copy{ margin-bottom:12px; }
+.hero-band .cards-grid{ margin-bottom:14px; }
+.hero-band .stat-card{ padding:11px 14px; }
+.home-charts .canvas-wrap{ height:180px; }
+.home-charts .chart-card{ padding:13px 16px; }
+.home-charts .chart-head{ margin-bottom:6px; }
+.cerita{ margin-bottom:20px; }
+.cerita-head{ margin-bottom:12px; }
+.cerita-head h2{ font-size:1.12rem; line-height:1.28; }
+.cerita-grid{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.cerita-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:3px solid var(--amber-500);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  box-shadow:0 1px 3px rgba(28,43,43,.04);
+}
+.cerita-card h3{ font-size:1.05rem; margin-bottom:6px; }
+.cerita-card p{ margin:0; font-size:.9rem; color:#283A3A; }

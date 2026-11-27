@@ -99,6 +99,17 @@ const hrefs = [...new Set([...html.matchAll(/href="#\/([a-z-]*)"/g)].map((m) => 
 const missing = hrefs.filter((r) => !appJs.includes("'" + r + "'") && !appJs.includes('"' + r + '"') && !appJs.includes('/' + r));
 check('routes-covered', missing.length === 0, 'missing: ' + missing.join(','));
 
+// 8b. Revisi V2: groupedBar diekspor; grafik dagang + cerita + TPT terbaru ada;
+// tidak ada lagi headline TPT 2025; grafik IPM memakai batang tahun observasi.
+const chartsJs = readFileSync(join(appDir, 'charts.js'), 'utf8');
+const dataJs = readFileSync(join(appDir, 'data.js'), 'utf8');
+check('v2-groupedbar-exported', chartsJs.includes('groupedBar') && chartsJs.includes('window.Charts = { bar, groupedBar, line, donut, hbar }'));
+check('v2-trade-chart', appJs.includes("chart-eko-trade") && appJs.includes('Charts.groupedBar'));
+check('v2-cerita-section', appJs.includes('cerita-grid') && appJs.includes('Ekonomi Tumbuh Stabil') && appJs.includes('Kemiskinan Turun Terus') && appJs.includes('Kesenjangan IPM Antarprovinsi'));
+check('v2-tpt-latest', dataJs.includes('id: "tpt-2026"') && !dataJs.includes('id: "tpt-2024"') && appJs.includes("year: 'Agu 2026 · BPS', value: '4,75'"));
+check('v2-ipm-bars', appJs.includes("title: 'IPM Nasional per Tahun Observasi'") && appJs.includes('Charts.bar(') && !appJs.includes("chart-ipm-nat'),\n        hdi.points.map((p) => String(p.year)),\n        hdi.points.map((p) => p.value),\n        { color: '#0C4A4A', unit: '', decimals: 2, xValues"));
+check('v2-cerita-numbers', ['23.821,1', '8,07', '29,72', '32 dari 38'].every((s) => appJs.includes(s)));
+
 // 8. Serve + fetch smoke test (index + one theme route hash is client-side; check 200 + no 404 for linked locals).
 const srv = spawn(process.execPath, ['serve.ts', '--port', '8931'], { cwd: root, stdio: 'pipe' });
 await new Promise((r) => setTimeout(r, 1200));
